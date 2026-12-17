@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Advocate Dashboard | Wambui EK Law</title>
+  <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="styles.css">
   <script src="https://kit.fontawesome.com/6d55c8f183.js" crossorigin="anonymous"></script>
   <style>
@@ -37,6 +38,22 @@
     .btn-delete { background-color: #e74c3c; color: white; }
     
     .hidden { display: none !important; }
+
+    /* Phones: header scrolls with the page instead of covering it, panels stack full width */
+    @media (max-width: 600px) {
+      .admin-header { position: static; gap: .75rem; padding: .75rem 1rem; }
+      .admin-header a { font-size: .9rem; }
+      .admin-header > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; }
+      .admin-header > div > a { margin-right: 0 !important; }
+      .logout-btn { min-height: 40px; }
+      .login-container { margin: 2rem 1rem; padding: 1.5rem 1.25rem; }
+      .login-container form, .dashboard-panel form { margin-top: .5rem; padding: 0; box-shadow: none; }
+      .dashboard-container { gap: 1rem; padding: 1rem; }
+      .dashboard-panel { min-width: 100%; padding: 1.25rem 1rem; }
+      .pub-item { flex-wrap: wrap; gap: .75rem; }
+      .action-buttons { display: flex; gap: .5rem; width: 100%; }
+      .action-buttons button { flex: 1; min-height: 42px; margin-left: 0; }
+    }
   </style>
 </head>
 <body>
