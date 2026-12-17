@@ -3,6 +3,8 @@
   'use strict';
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Phones and touch screens get quicker, lighter motion so swipes respond instantly
+  var liteMotion = !!(window.matchMedia && window.matchMedia('(max-width: 760px), (hover: none)').matches);
 
   function each(list, fn) {
     Array.prototype.forEach.call(list, fn);
@@ -233,7 +235,7 @@
         width: active.offsetWidth - 4,
         top: active.offsetTop + active.offsetHeight / 2 - 4,
         height: 8
-      }, animate, 900);
+      }, animate, liteMotion ? 420 : 900);
     };
 
     // While a card is dragged, the thumb on the bar follows the cards exactly;
@@ -269,6 +271,7 @@
     // Cards ease back and fade a little as they slide out at either edge, and
     // each photo drifts gently inside its frame, so the row feels fluid.
     var setDepth = function (swiper) {
+      if (liteMotion) return;
       var perView = typeof swiper.params.slidesPerView === 'number' ? swiper.params.slidesPerView : 1;
       var lastVisible = perView - 1;
       each(swiper.slides, function (slide) {
@@ -283,7 +286,7 @@
 
     new window.Swiper(swiperEl, {
       loop: true,
-      speed: reduceMotion ? 0 : 1050,
+      speed: reduceMotion ? 0 : (liteMotion ? 420 : 1050),
       spaceBetween: 24,
       grabCursor: true,
       watchSlidesProgress: true,
@@ -398,7 +401,7 @@
         left: currentTab.offsetLeft,
         width: currentTab.offsetWidth,
         height: currentTab.offsetHeight
-      }, animate);
+      }, animate, liteMotion ? 360 : 650);
     };
     placeIndicator(false);
     window.addEventListener('resize', function () { placeIndicator(false); });
@@ -448,7 +451,7 @@
         heightTimer = setTimeout(function () {
           tabsBox.style.height = '';
           tabsBox.classList.remove('is-resizing');
-        }, 750);
+        }, liteMotion ? 380 : 750);
       }
     };
 
